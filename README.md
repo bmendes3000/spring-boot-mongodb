@@ -97,6 +97,18 @@ Os testes são de três tipos:
 - `UserRepositoryAdapterTest`: testes de integração do adaptador de
   persistência contra um MongoDB real.
 
+## Fluxo de contribuição: push para `feature/*` cria o PR sozinho
+
+1. Crie uma branch `feature/<o-que-vai-mudar>` a partir da `master`.
+2. Faça o push. O workflow `.github/workflows/auto-pr.yml` roda o build
+   e os testes (`./mvnw -B verify`, JDK 25, MongoDB 8 como serviço).
+3. Se tudo passar, um PR é criado automaticamente para a `master` — só
+   se ainda não existir um PR para aquela branch.
+4. O merge **não** é automático: o PR fica aguardando revisão.
+
+O workflow `.github/workflows/ci.yml` continua cobrindo os builds da
+`master` e dos PRs abertos para ela.
+
 ## Arquitetura hexagonal
 
 ```
