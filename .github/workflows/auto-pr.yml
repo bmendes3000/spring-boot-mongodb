@@ -5,7 +5,7 @@ name: Auto PR
 # o PR fica aguardando revisão do Bruno.
 on:
   push:
-    branches: ['feature/*']
+    branches: ['feature/*', 'modernize/*']
 
 permissions:
   contents: read
