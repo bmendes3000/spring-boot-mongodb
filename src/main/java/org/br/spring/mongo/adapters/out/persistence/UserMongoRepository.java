@@ -22,7 +22,7 @@ public interface UserMongoRepository extends MongoRepository<UserMongoEntity, St
      * @param name the name (or part of it) to search for
      * @return the matching documents
      */
-    @Query("{ name: { $text: { $search: ?0 } } }")
+        @Query("{ $text: { $search: ?0 } }")
     List<UserMongoEntity> findByName(String name);
 
     /**
